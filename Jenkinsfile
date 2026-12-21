@@ -34,5 +34,11 @@ pipeline {
                 bat 'docker tag %DOCKER_IMAGE%:%IMAGE_TAG% %DOCKER_IMAGE%:latest'
             }
         }
+
+        stage('Trivy Security Scan') {
+            steps {
+                bat 'trivy image --format table --scanners vuln --severity CRITICAL,HIGH %DOCKER_IMAGE%:%IMAGE_TAG%'
+            }
+        }
     }
 }
