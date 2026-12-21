@@ -14,20 +14,18 @@ db = SQLAlchemy(app)
 
 # Complaint database model
 class Complaint(db.Model):
-
     id = db.Column(db.Integer, primary_key=True)
-
     name = db.Column(db.String(100), nullable=False)
-
     category = db.Column(db.String(100), nullable=False)
-
     description = db.Column(db.Text, nullable=False)
-
     location = db.Column(db.String(200), nullable=False)
-
     status = db.Column(db.String(50), default="Pending")
-
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+# IMPORTANT: Create database tables when Flask/Gunicorn starts
+with app.app_context():
+    db.create_all()
 
 
 # Home page
@@ -73,7 +71,7 @@ def submit_complaint():
     """
 
 
-# Admin complaints dashboard
+# Admin dashboard
 @app.route("/complaints")
 def view_complaints():
 
@@ -118,10 +116,9 @@ def update_status(complaint_id):
     return redirect("/complaints")
 
 
-# Health check endpoint for DevOps
+# Health check endpoint
 @app.route("/health")
 def health():
-
     return jsonify({
         "status": "healthy",
         "application": "Smart Civic"
@@ -131,14 +128,12 @@ def health():
 # Application version endpoint
 @app.route("/version")
 def version():
-
     return jsonify({
         "application": "Smart Civic",
         "version": "1.0.0"
     })
 
 
-# Initialize database and start application
 if __name__ == "__main__":
 
     with app.app_context():
