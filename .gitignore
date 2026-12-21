@@ -1,0 +1,13 @@
+
+venv/
+__pycache__/
+*.pyc
+instance/
+*.db
+.env
+.pytest_cache/
+.coverage
+uploads/*
+!uploads/.gitkeep
+
+

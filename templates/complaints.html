@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Smart Civic</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2>🏙️ Smart Civic</h2>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/report">Report Issue</a>
+                <a href="/complaints">Admin Dashboard</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="about">
+        <h2>Admin Complaints Dashboard</h2>
+        <p>View, monitor and manage all reported civic issues.</p>
+    </section>
+
+    <div class="complaints-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for complaint in complaints %}
+
+                <tr>
+                    <td>{{ complaint.id }}</td>
+
+                    <td>{{ complaint.name }}</td>
+
+                    <td>{{ complaint.category }}</td>
+
+                    <td>{{ complaint.description }}</td>
+
+                    <td>{{ complaint.location }}</td>
+
+                    <td>
+                        <strong>{{ complaint.status }}</strong>
+                    </td>
+
+                    <td>
+                        <form action="/update-status/{{ complaint.id }}" method="POST">
+
+                            <select name="status">
+                                <option value="Pending"
+                                    {% if complaint.status == "Pending" %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if complaint.status == "In Progress" %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved"
+                                    {% if complaint.status == "Resolved" %}selected{% endif %}>
+                                    Resolved
+                                </option>
+                            </select>
+
+                            <button type="submit">Update</button>
+
+                        </form>
+                    </td>
+
+                    <td>
+                        {{ complaint.created_at.strftime('%d-%m-%Y') }}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8">No complaints found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Smart Civic | Building Better Communities</p>
+    </footer>
+
+</body>
+</html>

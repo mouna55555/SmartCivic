@@ -1,0 +1,339 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+    color: #243247;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.navbar h2 {
+    color: #176b55;
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #34445a;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #15936d;
+}
+
+.nav-button {
+    text-decoration: none;
+    background: #176b55;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Hero section */
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #e3f4ed, #f0f5fa);
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.tagline {
+    color: #15936d;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #203b36;
+}
+
+.hero h1 span {
+    color: #15936d;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #61736e;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #176b55;
+    color: white;
+    text-decoration: none;
+    padding: 15px 27px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #0e4939;
+    transform: translateY(-2px);
+}
+
+/* About section */
+
+.about {
+    text-align: center;
+    padding: 65px 12%;
+}
+
+.about h2,
+.issues h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #203b36;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    color: #61736e;
+    font-size: 17px;
+}
+
+/* Issue cards */
+
+.issues {
+    padding: 60px 8%;
+    text-align: center;
+    background: white;
+}
+
+.issue-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.issue-card {
+    background: #f5f9f7;
+    padding: 30px 20px;
+    border-radius: 13px;
+    border: 1px solid #e2eee8;
+    transition: 0.3s;
+}
+
+.issue-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.issue-card h3 {
+    margin-bottom: 13px;
+    color: #176b55;
+}
+
+.issue-card p {
+    color: #61736e;
+    line-height: 1.6;
+}
+
+/* Report section */
+
+.report-section {
+    text-align: center;
+    padding: 65px 20px;
+    background: #e5f3ed;
+}
+
+.report-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.report-section p {
+    margin-bottom: 25px;
+    color: #61736e;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #173b34;
+    color: white;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero {
+        padding: 55px 7%;
+    }
+}
+
+/* Report Complaint Form */
+
+.report-form {
+    max-width: 650px;
+    margin: 20px auto 60px;
+    padding: 35px 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.report-form label {
+    font-weight: 600;
+    color: #203b36;
+    margin-top: 10px;
+}
+
+.report-form input,
+.report-form select,
+.report-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d5e2dc;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #34445a;
+    background: #fbfdfc;
+    outline: none;
+}
+
+.report-form input:focus,
+.report-form select:focus,
+.report-form textarea:focus {
+    border-color: #15936d;
+    box-shadow: 0 0 0 3px rgba(21, 147, 109, 0.1);
+}
+
+.report-form textarea {
+    resize: vertical;
+}
+
+.report-form button {
+    margin-top: 20px;
+    padding: 15px;
+    background: #176b55;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.report-form button:hover {
+    background: #0e4939;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .report-form {
+        margin: 15px;
+        padding: 25px 20px;
+    }
+}
+
+/* Admin Complaints Dashboard */
+
+.complaints-container {
+    width: 90%;
+    margin: 30px auto 60px;
+    overflow-x: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.complaints-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.complaints-container th {
+    background: #176b55;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.complaints-container td {
+    padding: 15px;
+    border-bottom: 1px solid #e5eee9;
+    color: #34445a;
+    font-size: 14px;
+}
+
+.complaints-container tr:hover td {
+    background: #f1f8f4;
+}
+
+.complaints-container td:nth-child(6) {
+    color: #d97706;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .complaints-container {
+        width: 95%;
+        padding: 12px;
+    }
+}

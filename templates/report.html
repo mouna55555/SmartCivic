@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | Smart Civic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="about">
+        <h2>Report a Civic Issue</h2>
+        <p>Help us make your neighbourhood better.</p>
+    </section>
+
+    <form class="report-form" action="/submit-complaint" method="POST" enctype="multipart/form-data">
+
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Issue Category</label>
+        <select name="category" required>
+            <option value="">Select an issue</option>
+            <option value="Pothole">Pothole</option>
+            <option value="Garbage">Garbage</option>
+            <option value="Streetlight">Streetlight</option>
+            <option value="Water Leakage">Water Leakage</option>
+            <option value="Drainage">Drainage</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Issue Description</label>
+        <textarea name="description" rows="4"
+            placeholder="Describe the problem..." required></textarea>
+
+        <label>Location</label>
+        <input type="text" name="location"
+            placeholder="Enter the issue location" required>
+
+        <label>Upload Issue Photo</label>
+        <input type="file" name="photo" accept="image/*">
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+</body>
+</html>
