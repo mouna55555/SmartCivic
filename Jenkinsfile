@@ -57,5 +57,16 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy Application') {
+            steps {
+                bat '''
+                    docker container inspect smartcivic-jenkins >nul 2>&1
+                    if not errorlevel 1 docker rm -f smartcivic-jenkins
+
+                    docker run -d --name smartcivic-jenkins -p 5001:5000 %DOCKER_IMAGE%:latest
+                '''
+            }
+        }
     }
 }
