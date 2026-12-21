@@ -49,9 +49,16 @@ pipeline {
                     passwordVariable: 'DOCKER_PASSWORD'
                 )]) {
                     bat '''
+                        @echo off
                         echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USER% --password-stdin
+                        if errorlevel 1 exit /b 1
+
                         docker push %DOCKER_IMAGE%:%IMAGE_TAG%
+                        if errorlevel 1 exit /b 1
+
                         docker push %DOCKER_IMAGE%:latest
+                        if errorlevel 1 exit /b 1
+
                         docker logout
                     '''
                 }
@@ -63,8 +70,10 @@ pipeline {
                 bat '''
                     docker container inspect smartcivic-jenkins >nul 2>&1
                     if not errorlevel 1 docker rm -f smartcivic-jenkins
+                    if errorlevel 1 exit /b 1
 
-                    docker run -d --name smartcivic-jenkins -p 5001:5000 %DOCKER_IMAGE%:latest
+                    docker run -d --name smartcivic-jenkins -p 5001:5000 %DOCKER_IMAGE%:%IMAGE_TAG%
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
