@@ -9,4 +9,4 @@ __pycache__/
 instance/
 *.db
 uploads/*
-!uploads/.gitkeep
+!uploads/.gitkeep 
