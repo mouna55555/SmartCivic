@@ -6,7 +6,7 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # Copy dependencies
-COPY requirements.txt .
+COPY requirements.txt . 
 
 # Upgrade pip to a secure version
 RUN python -m pip install --no-cache-dir --upgrade pip
